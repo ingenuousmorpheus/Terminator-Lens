@@ -1,6 +1,6 @@
 {
-  "name": "Terminator Vision Analyzer",
-  "description": "An application that uses a webcam to detect people and analyzes them using AI, mimicking a futuristic tactical display. It identifies a person, draws a bounding box, and provides an estimated age, weight, height, and race.",
+  "name": "T-800 Vision Scanner",
+  "description": "Multi-target real-time person detection and analysis with Terminator T-800 HUD. Features face recognition signatures, hairstyle detection, shoe size estimation, and multi-person simultaneous scanning. Optimized for Android phones and designed for future Meta glasses integration.",
   "requestFramePermissions": [
     "camera"
   ],

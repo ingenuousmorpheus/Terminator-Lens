@@ -2,7 +2,6 @@ import { GoogleGenAI, GenerateContentResponse } from "@google/genai";
 import { SYSTEM_INSTRUCTION, USER_PROMPT_TEXT, ANALYSIS_RESPONSE_SCHEMA } from '../constants';
 import type { AnalysisData } from '../types';
 
-// This function assumes process.env.API_KEY is set in the environment.
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });
 
 const FALLBACK_DATA: AnalysisData = {
@@ -11,8 +10,15 @@ const FALLBACK_DATA: AnalysisData = {
   HEIGHT: "?",
   RACE: "?",
   MOOD: "?",
+  GENDER: "?",
   HAIR_COLOR: "?",
+  HAIRSTYLE: "?",
+  BUILD: "?",
   SHIRT_COLOR: "?",
+  CLOTHING_STYLE: "?",
+  SHOE_SIZE: "?",
+  FACE_MATCH: "?",
+  DISTINGUISHING_FEATURES: "?",
 };
 
 export const analyzePerson = async (base64Image: string): Promise<AnalysisData> => {
@@ -43,13 +49,13 @@ export const analyzePerson = async (base64Image: string): Promise<AnalysisData> 
         temperature: 0.2,
       }
     });
-    
+
     const text = response.text.trim();
     if (!text) {
         console.error("Gemini API returned an empty response.");
         return FALLBACK_DATA;
     }
-    
+
     const parsedJson = JSON.parse(text);
     return {
         AGE: parsedJson.AGE || "?",
@@ -57,8 +63,15 @@ export const analyzePerson = async (base64Image: string): Promise<AnalysisData> 
         HEIGHT: parsedJson.HEIGHT || "?",
         RACE: parsedJson.RACE || "?",
         MOOD: parsedJson.MOOD || "?",
+        GENDER: parsedJson.GENDER || "?",
         HAIR_COLOR: parsedJson.HAIR_COLOR || "?",
+        HAIRSTYLE: parsedJson.HAIRSTYLE || "?",
+        BUILD: parsedJson.BUILD || "?",
         SHIRT_COLOR: parsedJson.SHIRT_COLOR || "?",
+        CLOTHING_STYLE: parsedJson.CLOTHING_STYLE || "?",
+        SHOE_SIZE: parsedJson.SHOE_SIZE || "?",
+        FACE_MATCH: parsedJson.FACE_MATCH || "?",
+        DISTINGUISHING_FEATURES: parsedJson.DISTINGUISHING_FEATURES || "?",
     };
 
   } catch (error) {
