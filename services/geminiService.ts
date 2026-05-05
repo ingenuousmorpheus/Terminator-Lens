@@ -13,6 +13,11 @@ const FALLBACK_DATA: AnalysisData = {
   MOOD: "?",
   HAIR_COLOR: "?",
   SHIRT_COLOR: "?",
+  THREAT_LEVEL: "UNKNOWN",
+  DIRECTIVE: "OBSERVE",
+  EQUIPMENT: "?",
+  FEATURES: "?",
+  NOTES: "SIGNAL DEGRADED",
 };
 
 export const analyzePerson = async (base64Image: string): Promise<AnalysisData> => {
@@ -59,6 +64,11 @@ export const analyzePerson = async (base64Image: string): Promise<AnalysisData> 
         MOOD: parsedJson.MOOD || "?",
         HAIR_COLOR: parsedJson.HAIR_COLOR || "?",
         SHIRT_COLOR: parsedJson.SHIRT_COLOR || "?",
+        THREAT_LEVEL: (parsedJson.THREAT_LEVEL || "UNKNOWN").toUpperCase(),
+        DIRECTIVE: (parsedJson.DIRECTIVE || "OBSERVE").toUpperCase(),
+        EQUIPMENT: parsedJson.EQUIPMENT || "NONE",
+        FEATURES: parsedJson.FEATURES || "NONE",
+        NOTES: parsedJson.NOTES || "ARCHIVE PENDING",
     };
 
   } catch (error) {
